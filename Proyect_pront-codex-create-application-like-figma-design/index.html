@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Observatorio Oncológico Perú</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+    <script src="./src/fallbackData.js" defer></script>
+    <script src="./src/main.js" defer></script>
+  </head>
+  <body>
+    <header class="top-nav">
+      <span class="brand">Observatorio <strong>OncoData</strong></span>
+      <nav>
+        <a href="#datos">Datos</a>
+        <a href="#insights">Insights</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero__content">
+          <h1>Las atenciones oncológicas tempranas y tamizaje te brinda una buena vida.</h1>
+          <p>
+            Este panel resume las atenciones registradas en los archivos compartidos y presenta tendencias,
+            distribución por diagnóstico, carga por servicio y concentración territorial en una sola vista.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--ghost" href="#insights">Ver insights</a>
+            <a class="btn btn--primary" href="#datos">Ver reportes</a>
+            <a class="btn btn--ghost" href="#consulta-panel">Consulta</a>
+          </div>
+        </div>
+        <div class="hero__cards">
+          <article class="metric-card metric-card--accent">
+            <span class="metric-card__label">Atenciones totales entre el año 2022 y 2023</span>
+            <h2 id="kpi-total">--</h2>
+            <p id="kpi-total-detail">Registros agregados del consolidado cargado</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">Año con mayor carga</span>
+            <h2 id="kpi-max-year">--</h2>
+            <p id="kpi-max-year-detail">Periodo con más atenciones registradas</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="datos" class="section">
+        <div class="section__title">
+          <h3>Reportes destacados</h3>
+          <p>Resumen ejecutivo derivado del consolidado de atenciones procesado.</p>
+        </div>
+        <div id="datasetHighlights" class="highlight-grid"></div>
+      </section>
+
+      <section id="insights" class="section grid-2">
+        <article class="panel">
+          <h3>Distribución por diagnóstico</h3>
+          <canvas id="typeChart" height="180"></canvas>
+        </article>
+        <article class="panel">
+          <h3>Top 5 regiones con más atenciones</h3>
+          <ul id="regionList" class="rank-list"></ul>
+        </article>
+      </section>
+
+      <section class="section grid-2">
+        <article class="panel">
+          <h3>Atenciones por servicio</h3>
+          <canvas id="serviceChart" height="220"></canvas>
+        </article>
+        <article class="panel">
+          <h3>Distribución por sexo</h3>
+          <canvas id="sexChart" height="220"></canvas>
+        </article>
+      </section>
+
+      <section id="predicciones" class="section">
+        <div class="section__title">
+          <h3>Predicciones por año</h3>
+          <p>Predicciones anuales de acuerdo a los registros encontrados en los archivos procesados.</p>
+        </div>
+        <canvas id="yearlyChart" height="120"></canvas>
+      </section>
+
+      <section id="consulta-panel" class="section">
+        <div class="section__title">
+          <h3>Consulta por región y tipo de cáncer</h3>
+          <p>Explora una estimación referencial usando región, diagnóstico y años observados 2022-2023.</p>
+        </div>
+        <div class="insight-year-filter">
+          <span class="insight-year-filter__label">Años observados</span>
+          <label class="year-check">
+            <input id="year2022" type="checkbox" checked />
+            <span>2022</span>
+          </label>
+          <label class="year-check">
+            <input id="year2023" type="checkbox" checked />
+            <span>2023</span>
+          </label>
+        </div>
+        <div class="insight-filters">
+          <label class="insight-field">
+            <span>Región del Perú</span>
+            <select id="regionSelect" class="insight-select"></select>
+          </label>
+          <label class="insight-field">
+            <span>Tipo de cáncer</span>
+            <select id="diagnosisSelect" class="insight-select"></select>
+          </label>
+          <label class="insight-field">
+            <span>Tipo de atención por servicio</span>
+            <select id="serviceSelect" class="insight-select"></select>
+          </label>
+        </div>
+        <div id="regionInsightSummary" class="insight-summary"></div>
+      </section>
+
+      <section id="chatbot" class="section chatbot-section">
+        <div class="chatbot-intro">
+          <span class="chatbot-intro__eyebrow">CÓMO FUNCIONA</span>
+          <h3>Consulta información sobre cáncer</h3>
+          <p>
+            Primero revisa qué puede resolver el asistente y luego escribe tu pregunta con palabras normales.
+            El chatbot responde usando como base la ficha oficial de la OMS sobre cáncer, actualizada el 16 de abril de 2026.
+          </p>
+        </div>
+
+        <div class="chatbot-steps">
+          <article class="chatbot-step">
+            <div class="chatbot-step__icon">1</div>
+            <h4>Escribe tu consulta</h4>
+            <p>Pregunta por causas, factores de riesgo, prevención, detección precoz o tipos de cáncer frecuentes.</p>
+          </article>
+          <article class="chatbot-step">
+            <div class="chatbot-step__icon">2</div>
+            <h4>Analiza la fuente</h4>
+            <p>El asistente interpreta tu pregunta en lenguaje natural y responde con base en la información de la OMS.</p>
+          </article>
+          <article class="chatbot-step">
+            <div class="chatbot-step__icon">3</div>
+            <h4>Recibe una respuesta</h4>
+            <p>Obtén una explicación breve con datos clave sobre cáncer, prevención y detección oportuna.</p>
+          </article>
+        </div>
+
+        <div class="chatbot-panel">
+          <div class="chatbot-panel__header">
+            <div>
+              <h4>Chatbot informativo OMS</h4>
+              <p>Haz preguntas como: "¿Cuáles son los factores de riesgo?" o "¿Qué dice la OMS sobre prevención del cáncer?"</p>
+            </div>
+          </div>
+
+          <div id="chatbotMessages" class="chatbot-messages" aria-live="polite"></div>
+
+          <div class="chatbot-suggestions">
+            <button class="chatbot-chip" data-question="¿Qué es el cáncer según la OMS?">Qué es el cáncer</button>
+            <button class="chatbot-chip" data-question="¿Cuáles son los factores de riesgo del cáncer?">Factores de riesgo</button>
+            <button class="chatbot-chip" data-question="¿Cómo se puede prevenir el cáncer?">Prevención</button>
+            <button class="chatbot-chip" data-question="¿Cuáles son los cánceres más comunes?">Cánceres más comunes</button>
+            <button class="chatbot-chip" data-question="¿Qué recomienda la OMS sobre detección precoz?">Detección precoz</button>
+          </div>
+
+          <form id="chatbotForm" class="chatbot-form">
+            <input
+              id="chatbotInput"
+              class="chatbot-input"
+              type="text"
+              placeholder="Escribe tu pregunta sobre cáncer según la OMS..."
+              autocomplete="off"
+            />
+            <button class="chatbot-submit" type="submit">Consultar</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="metodologia" class="section methodology">
+        <h3>Metodología y fuentes</h3>
+        <p>
+          Se procesaron los archivos <strong>DATA ATENCIONES ONCOLOGICAS 2022.csv</strong> y
+          <strong>CARGA_DATASETS_V2.csv</strong>, ambos con separador punto y coma. A partir de ellos se
+          generaron agregados por año, mes, región, servicio, diagnóstico y sexo para visualización rápida.
+        </p>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <p>Panel de análisis exploratorio de atenciones oncológicas · 2026</p>
+    </footer>
+  </body>
+</html>

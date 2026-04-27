@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Visualizar pagina web",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/Proyect_pront-codex-create-application-like-figma-design",
+      "preLaunchTask": "Iniciar servidor local",
+      "presentation": {
+        "group": "pagina",
+        "order": 1
+      }
+    },
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Visualizar index.html directo",
+      "file": "${workspaceFolder}/Proyect_pront-codex-create-application-like-figma-design/index.html",
+      "webRoot": "${workspaceFolder}/Proyect_pront-codex-create-application-like-figma-design",
+      "presentation": {
+        "group": "pagina",
+        "order": 2
+      }
+    }
+  ]
+}
