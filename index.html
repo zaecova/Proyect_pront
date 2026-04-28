@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Observatorio Oncológico Perú</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="./src/main.js" defer></script>
+  </head>
+  <body>
+    <header class="top-nav">
+      <span class="brand">Observatorio <strong>OncoData</strong></span>
+      <nav>
+        <a href="#datos">Datos</a>
+        <a href="#insights">Insights</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero__content">
+          <p class="pill">Datos abiertos + visualización</p>
+          <h1>Landing analítica de cobertura oncológica en Perú</h1>
+          <p>
+            Inspirada en la referencia de Figma, esta aplicación combina diseño moderno con indicadores
+            accionables a partir de datos públicos para apoyar decisiones sanitarias.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#datos">Explorar métricas</a>
+            <a class="btn btn--ghost" href="#metodologia">Ver metodología</a>
+          </div>
+        </div>
+        <div class="hero__cards">
+          <article class="metric-card">
+            <h2 id="kpi-total">--</h2>
+            <p>Atenciones totales</p>
+          </article>
+          <article class="metric-card">
+            <h2 id="kpi-max-year">--</h2>
+            <p>Año con mayor cobertura</p>
+          </article>
+          <article class="metric-card">
+            <h2 id="kpi-growth">--</h2>
+            <p>Variación interanual</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="datos" class="section">
+        <div class="section__title">
+          <h3>Evolución de atenciones (2022-2023)</h3>
+          <p>Comparativo anual de cobertura financiada por FISSAL.</p>
+        </div>
+        <canvas id="yearlyChart" height="120"></canvas>
+      </section>
+
+      <section id="insights" class="section grid-2">
+        <article class="panel">
+          <h3>Distribución por tipo de cáncer (muestra demostrativa)</h3>
+          <canvas id="typeChart" height="160"></canvas>
+        </article>
+        <article class="panel">
+          <h3>Top regiones con más atenciones</h3>
+          <ul id="regionList" class="rank-list"></ul>
+        </article>
+      </section>
+
+      <section id="metodologia" class="section methodology">
+        <h3>Metodología y fuentes</h3>
+        <p>
+          1) Se intenta consumir el dataset de Datos Abiertos Perú (CKAN API). 2) Si la API no está disponible,
+          se usa un conjunto de respaldo local para mantener la demo funcional. 3) Se complementa con datos de
+          contexto para visualización narrativa.
+        </p>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <p>Hecho para acelerar prototipos de analítica pública en salud · 2026</p>
+    </footer>
+  </body>
+</html>
